@@ -13,10 +13,15 @@ def fetch_entry_html(word:str) -> str:
     return response.text
 
 def parse_definitions(soup: BeautifulSoup) -> list[str]:
-    definitions = []
-    for row in soup.select("#definicija tr"):
-        definitions.append(row.get_text(" ", strip=True))
-    return definitions
+    section = soup.select_one("#definicija")
+    if section is None:
+        return []
+    rows = section.select("tr")
+    if rows:
+        return [row.get_text(" ", strip=True) for row in rows]
+
+    text = section.get_text(" ", strip=True)
+    return [text] if text else []
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Look up a word on HJP..")
