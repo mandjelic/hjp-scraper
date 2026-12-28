@@ -1,0 +1,4 @@
+.PHONY: freeze
+
+freeze:
+	.venv/bin/python -m pip freeze > requirements.txt
